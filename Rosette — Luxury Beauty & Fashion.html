@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rosette — Luxury Beauty & Fashion</title>
+<meta name="claude:search" content="Rosette is a luxury beauty and fashion storefront in blush pink and white. Browse makeup and skincare collections, filter product cards, and add items to a slide-out shopping cart. Resembles a high-end cosmetics boutique site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffafa;--surface:#fff;--blush:#f7dfe3;--rose:#d98a9b;--deep:#9c4b5d;--ink:#3a2a2e;--mute:#8a7479;--line:#f0dde0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1517;--surface:#2a1e21;--blush:#3b2429;--rose:#e69aab;--deep:#f0b3c0;--ink:#fbeef0;--mute:#b99ba1;--line:#47313599}}
+:root[data-theme="dark"]{--bg:#1d1517;--surface:#2a1e21;--blush:#3b2429;--rose:#e69aab;--deep:#f0b3c0;--ink:#fbeef0;--mute:#b99ba1;--line:#47313599}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:30px;letter-spacing:.14em;font-style:italic}
+nav{display:flex;gap:28px;font-size:14px}
+nav a:hover{color:var(--deep)}
+.cartbtn{background:none;border:1px solid var(--rose);border-radius:99px;padding:8px 18px;font-size:14px;color:var(--deep)}
+.cartbtn b{background:var(--deep);color:var(--bg);border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:400}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:78vh;background:var(--blush)}
+.hero-t{padding:10vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(46px,7vw,96px);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{color:var(--deep)}
+.hero p{max-width:42ch;color:var(--mute)}
+.btn{align-self:flex-start;background:var(--deep);color:#fff;border:0;border-radius:99px;padding:14px 34px;font-size:14px;letter-spacing:.06em}
+.btn:hover{background:var(--ink)}
+.hero-v{position:relative;overflow:hidden}
+.hero-v svg{width:100%;height:100%;display:block}
+section{padding:90px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sh h2{font-size:clamp(34px,4.5vw,56px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:none;border:1px solid var(--line);border-radius:99px;padding:7px 18px;font-size:14px;color:var(--mute)}
+.tab[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col{position:relative;aspect-ratio:3/4;border-radius:200px 200px 14px 14px;padding:0 20px 30px;display:flex;flex-direction:column;justify-content:end;align-items:center;text-align:center;overflow:hidden}
+.col h3{font-size:30px}.col span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;display:grid;place-items:center;background:var(--blush)}
+.pic svg{width:46%;height:auto}
+.info{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info small{color:var(--mute);font-size:13px}
+.info h3{font-size:23px;line-height:1.15}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-size:17px}
+.add{background:none;border:1px solid var(--deep);color:var(--deep);border-radius:99px;padding:6px 16px;font-size:13px}
+.add:hover{background:var(--deep);color:#fff}
+.quote{background:var(--blush);text-align:center}
+.quote p{font:italic 400 clamp(26px,3.6vw,46px)/1.25 "Cormorant Garamond",serif;max-width:26ch;margin:0 auto}
+.quote small{display:block;margin-top:20px;color:var(--mute)}
+.news{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.news input{flex:1;min-width:200px;max-width:340px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:12px 20px;font:inherit}
+footer{padding:50px 5vw;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#shade{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:.3s;z-index:30}
+#shade.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+aside.on{transform:none}
+aside header{position:static;padding:0 0 16px;background:none;backdrop-filter:none}
+aside h2{font-size:32px}
+.x{background:none;border:0;font-size:26px}
+#items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:16px 0}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.it .t{width:56px;height:56px;border-radius:4px;background:var(--blush);display:grid;place-items:center}
+.it .t svg{width:26px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:2px}
+.qty button{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:none;line-height:1}
+.empty{color:var(--mute);text-align:center;margin-top:40px}
+.tot{display:flex;justify-content:space-between;font-size:20px;border-top:1px solid var(--line);padding:16px 0}
+.tot+.btn{width:100%;text-align:center;align-self:stretch}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:99px;font-size:14px;transition:.3s;z-index:40}
+#toast.on{transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr}.hero-v{height:300px}.cols{grid-template-columns:1fr}.col{aspect-ratio:5/4;border-radius:120px 120px 14px 14px}section{padding:60px 5vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Rosette</a>
+  <nav><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#journal">Journal</a></nav>
+  <button class="cartbtn" id="open" aria-label="Open shopping cart">Cart<b id="count">0</b></button>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-t">
+    <h1>Skin first.<br><em>Colour</em> follows.</h1>
+    <p>Rosette pairs clinical-grade skincare with couture-level makeup, made in small batches and finished by hand.</p>
+    <a class="btn" href="#shop">Shop the collection</a>
+  </div>
+  <div class="hero-v" aria-hidden="true">
+    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="480" fill="#f1c9d1"/>
+      <circle cx="270" cy="170" r="140" fill="#f7dfe3"/>
+      <circle cx="270" cy="170" r="90" fill="#fffafa" opacity=".8"/>
+      <rect x="95" y="210" width="70" height="210" rx="10" fill="#9c4b5d"/>
+      <rect x="105" y="170" width="50" height="50" rx="6" fill="#d9b88f"/>
+      <rect x="200" y="290" width="100" height="130" rx="12" fill="#fffafa"/>
+      <rect x="215" y="260" width="70" height="40" rx="8" fill="#d98a9b"/>
+      <ellipse cx="200" cy="425" rx="170" ry="14" fill="#9c4b5d" opacity=".15"/>
+    </svg>
+  </div>
+</div>
+
+<section id="collections">
+  <div class="sh"><h2>Collections</h2></div>
+  <div class="cols">
+    <a class="col" href="#shop" data-f="Skincare" style="background:linear-gradient(#f7dfe3,#f1c9d1)"><h3>Skincare</h3><span>Serums, creams and masks</span></a>
+    <a class="col" href="#shop" data-f="Makeup" style="background:linear-gradient(#fbe8ea,#e8aebb)"><h3>Makeup</h3><span>Lips, eyes and complexion</span></a>
+    <a class="col" href="#shop" data-f="Fragrance" style="background:linear-gradient(#fff,#f7dfe3)"><h3>Fragrance</h3><span>Soft, floral, long-wearing</span></a>
+  </div>
+</section>
+
+<section id="shop" style="background:var(--surface)">
+  <div class="sh">
+    <h2>The edit</h2>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="quote" id="journal">
+  <p>“The only lipstick I reapply by feel, never by mirror.”</p>
+  <small>Camille R., verified buyer</small>
+</section>
+
+<section>
+  <div class="sh" style="margin:0"><h2>Join the list</h2></div>
+  <p style="color:var(--mute);margin-top:8px">Early access to new shades and 10% off your first order.</p>
+  <div class="news"><input id="em" type="email" placeholder="Email address" aria-label="Email address"><button class="btn" id="sub">Subscribe</button></div>
+</section>
+</main>
+
+<footer><span class="logo" style="font-size:22px">Rosette</span><span>Free shipping over $75 · Cruelty-free · Refillable packaging</span></footer>
+
+<div id="shade"></div>
+<aside id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <header><h2>Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></header>
+  <div id="items"></div>
+  <div class="tot"><span>Subtotal</span><b id="sum">$0</b></div>
+  <button class="btn" id="co">Checkout</button>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,n:"Velvet Rouge Lipstick",c:"Makeup",p:38,s:"l",k:"#c0475f"},
+{id:2,n:"Petal Glow Highlighter",c:"Makeup",p:44,s:"c",k:"#e8aebb"},
+{id:3,n:"Silk Skin Foundation",c:"Makeup",p:56,s:"b",k:"#e3b9a0"},
+{id:4,n:"Rose Quartz Serum",c:"Skincare",p:84,s:"d",k:"#d98a9b"},
+{id:5,n:"Cloud Cream Moisturiser",c:"Skincare",p:68,s:"j",k:"#f3d3d8"},
+{id:6,n:"Overnight Peony Mask",c:"Skincare",p:52,s:"j",k:"#e9a9b6"},
+{id:7,n:"Lash Noir Mascara",c:"Makeup",p:32,s:"l",k:"#3a2a2e"},
+{id:8,n:"Eau de Rosette",c:"Fragrance",p:120,s:"b",k:"#d98a9b"}];
+const S={
+l:k=>`<svg viewBox="0 0 40 80"><rect x="10" y="40" width="20" height="36" rx="3" fill="#9c4b5d"/><rect x="12" y="10" width="16" height="32" rx="2" fill="#d9b88f"/><path d="M14 10c0-6 12-6 12 0z" fill="${k}"/></svg>`,
+c:k=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#d9b88f"/><circle cx="40" cy="40" r="26" fill="${k}"/></svg>`,
+b:k=>`<svg viewBox="0 0 50 80"><rect x="17" y="8" width="16" height="14" rx="2" fill="#d9b88f"/><rect x="10" y="22" width="30" height="52" rx="6" fill="${k}"/></svg>`,
+d:k=>`<svg viewBox="0 0 50 80"><rect x="21" y="6" width="8" height="22" rx="3" fill="#9c4b5d"/><rect x="12" y="28" width="26" height="46" rx="8" fill="${k}" opacity=".9"/></svg>`,
+j:k=>`<svg viewBox="0 0 80 60"><rect x="8" y="14" width="64" height="12" rx="4" fill="#d9b88f"/><rect x="12" y="26" width="56" height="28" rx="6" fill="${k}"/></svg>`};
+const $=s=>document.querySelector(s);
+let cart={},filter="All";
+const cats=["All","Skincare","Makeup","Fragrance"];
+const fmt=n=>"$"+n.toFixed(0);
+function tabs(){$("#tabs").innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c==filter}" data-c="${c}">${c}</button>`).join("")}
+function grid(){$("#grid").innerHTML=P.filter(p=>filter=="All"||p.c==filter).map(p=>`<article class="card"><div class="pic">${S[p.s](p.k)}</div><div class="info"><small>${p.c}</small><h3>${p.n}</h3><div class="row"><span class="price">${fmt(p.p)}</span><button class="add" data-id="${p.id}">Add to cart</button></div></div></article>`).join("")}
+function render(){
+ const ids=Object.keys(cart);let n=0,t=0;
+ $("#items").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id),q=cart[id];n+=q;t+=q*p.p;
+  return `<div class="it"><div class="t">${S[p.s](p.k)}</div><div><div>${p.n}</div><div class="qty"><button data-d="-1" data-id="${id}" aria-label="Remove one">−</button>${q}<button data-d="1" data-id="${id}" aria-label="Add one">+</button></div></div><b style="font-weight:400">${fmt(q*p.p)}</b></div>`}).join(""):`<p class="empty">Your cart is empty. Add a product to begin.</p>`;
+ $("#count").textContent=n;$("#sum").textContent=fmt(t);
+}
+function panel(on){$("#cart").classList.toggle("on",on);$("#shade").classList.toggle("on",on);$("#cart").setAttribute("aria-hidden",!on)}
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2000)}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,.col");if(!t)return;
+ if(t.dataset.c){filter=t.dataset.c;tabs();grid()}
+ else if(t.classList.contains("col")){filter=t.dataset.f;tabs();grid()}
+ else if(t.classList.contains("add")){const id=t.dataset.id;cart[id]=(cart[id]||0)+1;render();toast("Added to cart")}
+ else if(t.dataset.d){const id=t.dataset.id;cart[id]+=+t.dataset.d;if(cart[id]<1)delete cart[id];render()}
+ else if(t.id=="open")panel(true);
+ else if(t.id=="close")panel(false);
+ else if(t.id=="co"){if(Object.keys(cart).length){cart={};render();panel(false);toast("Order placed. Thank you!")}else toast("Add a product first")}
+ else if(t.id=="sub"){const v=$("#em");if(/\S+@\S+\.\S+/.test(v.value)){toast("You're on the list");v.value=""}else toast("Enter a valid email address")}
+});
+$("#shade").onclick=()=>panel(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")panel(false)});
+tabs();grid();render();
+</script>
+</body>
+</html>
